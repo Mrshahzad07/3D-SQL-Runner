@@ -9,6 +9,7 @@ import { SlabHeader3D } from './SlabHeader3D';
 import { SqlRow3D } from './SqlRow3D';
 import { SceneEffects } from './SceneEffects';
 import { prefersReducedMotion } from '../utils/motion';
+import { sampleTimerRef } from '../utils/threeTimer';
 
 interface LandingHero3DProps {
   problemId: number;
@@ -19,6 +20,7 @@ interface LandingHero3DProps {
 
 function ShowcaseStage({ problemId, frame, prevFrame, theme }: LandingHero3DProps) {
   const rigRef = useRef<THREE.Group | null>(null);
+  const timerRef = useRef<THREE.Timer | null>(null);
   const reduced = prefersReducedMotion();
   const isDark = theme === 'dark';
 
@@ -39,7 +41,7 @@ function ShowcaseStage({ problemId, frame, prevFrame, theme }: LandingHero3DProp
   const centerX = (layout.bounds.minX + layout.bounds.maxX) / 2;
   const centerY = (layout.bounds.minY + layout.bounds.maxY) / 2;
 
-  useFrame(({ pointer, clock }) => {
+  useFrame(({ pointer }) => {
     if (!rigRef.current) return;
     const targetX = -centerX * autoScale;
     const targetY = -centerY * autoScale;
@@ -50,7 +52,7 @@ function ShowcaseStage({ problemId, frame, prevFrame, theme }: LandingHero3DProp
       return;
     }
 
-    const t = clock.getElapsedTime();
+    const t = sampleTimerRef(timerRef);
     const targetRotY = pointer.x * 0.14 + Math.sin(t * 0.45) * 0.04;
     const targetRotX = -pointer.y * 0.08 + Math.cos(t * 0.35) * 0.02;
 

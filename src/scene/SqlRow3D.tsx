@@ -7,6 +7,7 @@ import gsap from 'gsap';
 import monoFontUrl from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff?url';
 import { formatCellText, type RowVisualTarget } from './layoutEngine';
 import { prefersReducedMotion } from '../utils/motion';
+import { sampleTimerRef } from '../utils/threeTimer';
 import type { StepAction } from '../types/problem';
 import type { ThemeMode } from '../store/useTheatreStore';
 
@@ -49,12 +50,13 @@ export function SqlRow3D({ target, action, theme, spawnPosition }: SqlRow3DProps
   const prevPosRef = useRef<[number, number, number]>(spawnPosition ?? target.position);
   const [aggProgress, setAggProgress] = useState(action === 'aggregate' ? 0 : 1);
   const [hovered, setHovered] = useState(false);
+  const timerRef = useRef<THREE.Timer | null>(null);
 
   const reduced = prefersReducedMotion();
   const dur = reduced ? 0.05 : 0.7;
   const isDark = theme === 'dark';
 
-  useFrame(({ clock }) => {
+  useFrame(() => {
     if (!floatRef.current) return;
     const targetZ = hovered && target.row.status !== 'filtered' ? 0.16 : 0;
     floatRef.current.position.z = THREE.MathUtils.lerp(floatRef.current.position.z, targetZ, 0.16);
@@ -62,7 +64,7 @@ export function SqlRow3D({ target, action, theme, spawnPosition }: SqlRow3DProps
       floatRef.current.position.y = 0;
       return;
     }
-    const t = clock.getElapsedTime();
+    const t = sampleTimerRef(timerRef);
     floatRef.current.position.y = Math.sin(t * 1.35 + target.rowIndex * 0.55) * 0.015;
   });
 

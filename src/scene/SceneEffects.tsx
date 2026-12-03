@@ -9,6 +9,7 @@ import type { CurveConnection, SceneLayout } from './layoutEngine';
 import type { StepTraceFrame } from '../types/problem';
 import type { ThemeMode } from '../store/useTheatreStore';
 import { prefersReducedMotion } from '../utils/motion';
+import { sampleTimerRef } from '../utils/threeTimer';
 
 gsap.registerPlugin(useGSAP);
 
@@ -21,6 +22,7 @@ interface SceneEffectsProps {
 
 function CurvedConnector({ conn, isDark }: { conn: CurveConnection; isDark: boolean }) {
   const pulseRef = useRef<THREE.Mesh | null>(null);
+  const timerRef = useRef<THREE.Timer | null>(null);
   const reduced = prefersReducedMotion();
 
   const { curve, points } = useMemo(() => {
@@ -55,10 +57,10 @@ function CurvedConnector({ conn, isDark }: { conn: CurveConnection; isDark: bool
     }
   })();
 
-  useFrame(({ clock }) => {
+  useFrame(() => {
     if (!pulseRef.current || !showPulse || reduced) return;
     const speed = conn.kind === 'import' ? 0.75 : 0.65;
-    const t = (clock.getElapsedTime() * speed) % 1;
+    const t = (sampleTimerRef(timerRef) * speed) % 1;
     const pos = curve.getPoint(t);
     pulseRef.current.position.copy(pos);
   });

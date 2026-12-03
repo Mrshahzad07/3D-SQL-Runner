@@ -4,6 +4,7 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { RoundedBox } from '@react-three/drei';
 import type { ThemeMode } from '../store/useTheatreStore';
 import { prefersReducedMotion } from '../utils/motion';
+import { sampleTimerRef } from '../utils/threeTimer';
 
 interface LandingBackground3DProps {
   theme: ThemeMode;
@@ -95,16 +96,17 @@ function FloatingSqlNode({
 }) {
   const outerRef = useRef<THREE.Group | null>(null);
   const spinRef = useRef<THREE.Group | null>(null);
+  const timerRef = useRef<THREE.Timer | null>(null);
   const offsetRef = useRef({ x: 0, y: 0, z: 0, extraSpin: 0, scaleBoost: 1 });
   const reduced = prefersReducedMotion();
   const color = isDark ? spec.colorDark : spec.colorLight;
 
-  useFrame(({ clock }, delta) => {
+  useFrame((_, delta) => {
     if (!outerRef.current || !spinRef.current) return;
     if (reduced) return;
 
     const dt = Math.min(delta, 0.05);
-    const t = clock.getElapsedTime() * spec.speed;
+    const t = sampleTimerRef(timerRef) * spec.speed;
     const c = cursorRef.current;
 
     // Cursor projected into approximate node depth plane
@@ -263,6 +265,7 @@ function AmbientSqlCosmos({
   const ring2Ref = useRef<THREE.Mesh | null>(null);
   const cursorRingRef = useRef<THREE.Mesh | null>(null);
   const pointsRef = useRef<THREE.Points | null>(null);
+  const timerRef = useRef<THREE.Timer | null>(null);
   const reduced = prefersReducedMotion();
   const isDark = theme === 'dark';
 
@@ -281,10 +284,10 @@ function AmbientSqlCosmos({
 
   const initialParticleBuffer = useMemo(() => new Float32Array(particleSeeds), [particleSeeds]);
 
-  useFrame(({ clock }, delta) => {
+  useFrame((_, delta) => {
     if (reduced) return;
     const dt = Math.min(delta, 0.05);
-    const t = clock.getElapsedTime();
+    const t = sampleTimerRef(timerRef);
     const c = cursorRef.current;
 
     // Frame-rate independent exponential smoothing of global cursor
