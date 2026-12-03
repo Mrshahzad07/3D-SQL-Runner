@@ -1,0 +1,214 @@
+@import 'tailwindcss';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/jetbrains-mono/600.css';
+@import '@fontsource/jetbrains-mono/700.css';
+
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-canvas: #000000;
+  --bg-card: #000000;
+  --bg-elevated: #080d17;
+  --bg-hover: #111827;
+  --bg-overlay: rgba(0, 0, 0, 0.9);
+  --bg-backdrop: rgba(0, 0, 0, 0.72);
+  --accent-teal: #2dd4bf;
+  --accent-teal-bg: rgba(45, 212, 191, 0.12);
+  --accent-indigo: #8b8cf6;
+  --accent-indigo-bg: rgba(139, 140, 246, 0.12);
+  --accent-cyan: #67e8f9;
+  --accent-cyan-bg: rgba(103, 232, 249, 0.08);
+  --accent-amber: #f5c26b;
+  --accent-amber-bg: rgba(245, 194, 107, 0.12);
+  --accent-rose: #c97a8e;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --border-subtle: #1e293b;
+  --landing-card-bg: rgba(7, 14, 28, 0.88);
+  --landing-card-border: rgba(51, 65, 85, 0.72);
+  --landing-card-shadow:
+    0 16px 36px -14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --landing-plate-tint: rgba(15, 23, 42, 0.42);
+  --landing-section-band: rgba(4, 10, 24, 0.42);
+  --landing-nav-bg: rgba(4, 10, 24, 0.82);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg-canvas: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-elevated: #f1f5f9;
+  --bg-hover: #e2e8f0;
+  --bg-overlay: rgba(255, 255, 255, 0.94);
+  --bg-backdrop: rgba(15, 23, 42, 0.35);
+  --accent-teal: #0f766e;
+  --accent-teal-bg: rgba(15, 118, 110, 0.1);
+  --accent-indigo: #4f46e5;
+  --accent-indigo-bg: rgba(79, 70, 229, 0.1);
+  --accent-cyan: #0369a1;
+  --accent-cyan-bg: rgba(3, 105, 161, 0.09);
+  --accent-amber: #b45309;
+  --accent-amber-bg: rgba(180, 83, 9, 0.1);
+  --accent-rose: #9f1239;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --border-subtle: #cbd5e1;
+  --landing-card-bg: rgba(255, 255, 255, 0.92);
+  --landing-card-border: rgba(148, 163, 184, 0.45);
+  --landing-card-shadow:
+    0 14px 32px -12px rgba(15, 23, 42, 0.14), 0 4px 12px -4px rgba(15, 118, 110, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --landing-plate-tint: rgba(241, 245, 249, 0.82);
+  --landing-section-band: rgba(240, 249, 255, 0.46);
+  --landing-nav-bg: rgba(255, 255, 255, 0.86);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  font-size: 16px;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+@keyframes sql3dFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 24px) rotateX(12deg) rotateY(-12deg);
+  }
+  50% {
+    transform: translate3d(0, -5px, 34px) rotateX(18deg) rotateY(12deg);
+  }
+}
+
+@keyframes sql3dCubeRotate {
+  0% {
+    transform: rotateX(-24deg) rotateY(0deg);
+  }
+  100% {
+    transform: rotateX(-24deg) rotateY(360deg);
+  }
+}
+
+@keyframes sql3dOvalSpin {
+  0% {
+    transform: rotateX(70deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(70deg) rotateZ(360deg);
+  }
+}
+
+@keyframes sql3dOvalPulse {
+  0%,
+  100% {
+    transform: rotateX(72deg) scale(0.96);
+    opacity: 0.55;
+  }
+  50% {
+    transform: rotateX(72deg) scale(1.06);
+    opacity: 0.95;
+  }
+}
+
+.sql-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.sql-3d-float {
+  animation: sql3dFloat 5.6s ease-in-out infinite;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.sql-3d-spin-cube {
+  animation: sql3dCubeRotate 12s linear infinite;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.sql-oval-ring {
+  animation: sql3dOvalSpin 9.5s linear infinite;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.sql-oval-pulse {
+  animation: sql3dOvalPulse 4.2s ease-in-out infinite;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.card-3d-shell {
+  background-color: var(--landing-card-bg);
+  border-color: var(--landing-card-border);
+  box-shadow: var(--landing-card-shadow);
+  transform-style: preserve-3d;
+  transform: perspective(1100px) rotateX(var(--card-rx, 0deg)) rotateY(var(--card-ry, 0deg))
+    translate3d(0, 0, 0) scale(1);
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease,
+    box-shadow 260ms ease;
+  will-change: transform;
+}
+
+.card-3d-shell:hover {
+  transform: perspective(1100px) rotateX(var(--card-rx, 0deg)) rotateY(var(--card-ry, 0deg))
+    translate3d(0, -6px, 0) scale(1.015);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
